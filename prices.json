@@ -1,0 +1,160 @@
+{
+ "updated_at": "2026-12-01T17:33:36+0900",
+ "updated_at_kst": "2026-12-01 17:33 KST",
+ "source": "Yahoo Finance chart API (daily close)",
+ "note": "공개 종가만 담습니다. 보유 수량·평단가·현금 등 개인정보는 포함하지 않습니다.",
+ "count": 30,
+ "data": {
+  "AAPL": {
+   "price": 354.0,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "AMSC": {
+   "price": 23.94,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "AMZN": {
+   "price": 258.74,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "AVGO": {
+   "price": 324.3,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "BMNR": {
+   "price": 13.46,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "BWXT": {
+   "price": 119.88,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "CEG": {
+   "price": 239.7,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "DIS": {
+   "price": 128.59,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "DJT": {
+   "price": 4.1,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "DKNG": {
+   "price": 17.83,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "GFUZ": {
+   "price": 4.58,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "GOOGL": {
+   "price": 295.16,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "INTC": {
+   "price": 59.2,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "KO": {
+   "price": 95.94,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MA": {
+   "price": 663.77,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MCD": {
+   "price": 278.42,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "META": {
+   "price": 633.47,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MORT": {
+   "price": 7.21,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MP": {
+   "price": 37.14,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MRK": {
+   "price": 142.16,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MSFT": {
+   "price": 487.2,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "MSTR": {
+   "price": 79.55,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "NFLX": {
+   "price": 61.58,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "NVDA": {
+   "price": 152.55,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "PLTR": {
+   "price": 168.39,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "ROBO": {
+   "price": 68.85,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "SMH": {
+   "price": 449.22,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "SOXX": {
+   "price": 137.91,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "V": {
+   "price": 428.75,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  },
+  "XRPN": {
+   "price": 7.76,
+   "as_of": "2026-11-30",
+   "currency": "USD"
+  }
+ },
+ "errors": {}
+}

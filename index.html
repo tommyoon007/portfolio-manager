@@ -1875,6 +1875,182 @@
 
 
   /* =========================================================
+     #seed= 링크로 보유 종목·평단가·현금 불러오기
+
+     - 폰으로만 전달하는 개인정보 링크(#seed=...)로 값을 채웁니다.
+       공개 저장소의 코드·JSON에는 실제 보유 수량을 남기지 않습니다.
+     - 기존 localStorage 키와 수동 추가·수정·삭제 기능은 그대로 둡니다.
+       (링크에 있는 종목은 수량·평단가만 갱신하고, 링크에 없는 종목과
+        목표비중·추천값 등 사용자가 넣은 설정은 유지합니다.)
+  ========================================================= */
+
+  const SEED_HASH_PREFIX = "#seed=";
+
+  function decodeSeedPayload(encoded) {
+    const normalized = String(encoded || "").replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+
+  function clearSeedHash() {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (error) {
+      console.warn("#seed= 주소를 정리하지 못했습니다.", error);
+    }
+  }
+
+  function applySeedFromHash() {
+    const hash = String(window.location.hash || "");
+    if (!hash.startsWith(SEED_HASH_PREFIX)) return false;
+
+    let payload = null;
+    try {
+      payload = decodeSeedPayload(hash.slice(SEED_HASH_PREFIX.length));
+    } catch (error) {
+      console.warn("#seed= 값을 읽지 못했습니다.", error);
+      return false;
+    }
+
+    const rows = payload && Array.isArray(payload.h) ? payload.h : [];
+    let applied = 0;
+
+    rows.forEach(row => {
+      if (!Array.isArray(row)) return;
+      const ticker = String(row[0] || "").trim().toUpperCase();
+      const quantity = Number(row[1]);
+      const avgPrice = Number(row[2]);
+      const companyName = String(row[3] || "").trim();
+      if (!/^[A-Z0-9.\-]{1,10}$/.test(ticker)) return;
+      if (!Number.isFinite(quantity) || quantity <= 0) return;
+      if (!Number.isFinite(avgPrice) || avgPrice <= 0) return;
+
+      const existing = holdings.find(item => String(item.ticker || "").toUpperCase() === ticker);
+      if (existing) {
+        existing.quantity = quantity;
+        existing.avgPrice = avgPrice;
+        if (companyName) existing.companyName = companyName;
+      } else {
+        holdings.push({
+          ticker: ticker,
+          companyName: companyName || ticker,
+          avgPrice: avgPrice,
+          quantity: quantity,
+          currentPrice: null,
+          updatedAt: null,
+          targetWeight: 0,
+          recommendedWeight: null,
+          recommendationScore: null,
+          recommendationReason: "",
+          assetType: null,
+          investmentStyle: null,
+          recommendationDetails: null
+        });
+      }
+      applied++;
+    });
+
+    const cash = Number(payload && payload.c !== undefined && payload.c !== null ? payload.c : NaN);
+    if (Number.isFinite(cash) && cash >= 0) {
+      localStorage.setItem(CASH_BALANCE_KEY, String(cash));
+      const cashInput = document.getElementById("cashBalanceInput");
+      if (cashInput) cashInput.value = String(cash);
+    }
+
+    if (applied > 0) {
+      saveHoldings();
+      console.info("#seed= 종목 " + applied + "개를 반영했습니다.");
+    }
+
+    clearSeedHash();
+    return applied > 0;
+  }
+
+
+  /* =========================================================
+     공개 시세(prices.json) 불러오기
+
+     - update-prices 워크플로가 평일 07:30(KST)에 종목별 최근 종가만 갱신합니다.
+     - 이 파일에는 보유 수량·평단가·현금 같은 개인정보가 없습니다.
+     - 직접 조회한 시세가 더 최신이면 그 값을 그대로 두고, 없을 때만 채웁니다.
+  ========================================================= */
+
+  const PUBLISHED_PRICES_URL = "./prices.json";
+
+  async function loadPublishedPrices(statusElement) {
+    let doc = null;
+
+    try {
+      const response = await fetch(PUBLISHED_PRICES_URL + "?v=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) return false;
+      doc = await response.json();
+    } catch (error) {
+      console.warn("prices.json을 불러오지 못했습니다.", error);
+      return false;
+    }
+
+    const data = doc && doc.data && typeof doc.data === "object" ? doc.data : {};
+    const publishedTime = new Date((doc && (doc.updated_at || doc.generated_at)) || 0).getTime();
+    let updated = 0;
+
+    Object.entries(data).forEach(([ticker, row]) => {
+      const symbol = String(ticker || "").toUpperCase();
+      const price = Number(row && row.price);
+      if (!Number.isFinite(price) || price <= 0) return;
+
+      const asOf = String((row && (row.as_of || row.date)) || "");
+      const rowTime = new Date(asOf || publishedTime || 0).getTime();
+      const cached = priceCache[symbol];
+      const cachedTime = cached && new Date(cached.fetchedAt || cached.updatedAt || 0).getTime();
+      if (Number.isFinite(cachedTime) && Number.isFinite(rowTime) && cachedTime > rowTime) return;
+
+      const stamp = new Date(rowTime || Date.now()).toISOString();
+      priceCache[symbol] = {
+        price: price,
+        fetchedAt: stamp,
+        updatedAt: stamp,
+        sourceDate: asOf || new Date(publishedTime || Date.now()).toISOString(),
+        date: asOf || new Date(publishedTime || Date.now()).toISOString(),
+        status: "CLOSE",
+        label: "최근 종가 (자동 갱신)",
+        source: "published"
+      };
+
+      holdings.forEach(item => {
+        if (String(item.ticker || "").toUpperCase() !== symbol) return;
+        item.currentPrice = price;
+        item.priceSourceDate = priceCache[symbol].sourceDate;
+        item.priceStatus = "CLOSE";
+        item.priceLabel = "최근 종가 (자동 갱신)";
+        item.priceSource = "published";
+        updated++;
+      });
+    });
+
+    if (updated > 0) {
+      try {
+        localStorage.setItem(PRICE_CACHE_KEY, JSON.stringify(priceCache));
+        saveHoldings();
+        renderPortfolio();
+      } catch (error) {
+        console.warn("prices.json 반영 실패", error);
+      }
+    }
+
+    if (statusElement && updated > 0) {
+      statusElement.className = "status";
+      statusElement.textContent = "공개 종가(prices.json) " + updated + "개를 반영했습니다.";
+    }
+
+    return updated > 0;
+  }
+
+
+  /* =========================================================
      초기화
   ========================================================= */
 
@@ -1882,6 +2058,9 @@
     initPortfolioSort();
 
     loadHoldings();
+
+    // 폰으로 받은 #seed= 링크가 있으면 보유 종목·현금을 먼저 반영합니다.
+    applySeedFromHash();
 
     loadApiKey();
 
@@ -1896,6 +2075,9 @@
     renderPortfolio();
 
     loadEtfHoldings().then(renderEtfHoldingsAsOf);
+
+    // 평일 07:30에 갱신된 공개 종가를 읽어 최신 시세 기준으로 다시 그립니다.
+    loadPublishedPrices();
 
   }
 
@@ -7633,6 +7815,23 @@ function recommendationDetailsHtml(
       }
     }
 
+    // API 키가 없거나 배치가 비었을 때는 07:30에 갱신된 공개 종가(prices.json)로 채웁니다.
+    if (!twelveKey) {
+      staleTickers.forEach(ticker => {
+        if (results[ticker]) return;
+        const cached = priceCache[ticker];
+        const price = Number(cached && cached.price);
+        if (!Number.isFinite(price) || price <= 0) return;
+        results[ticker] = {
+          price,
+          date: cached.sourceDate || cached.date || new Date().toISOString(),
+          status: cached.status || "CLOSE",
+          label: cached.label || "최근 종가 (자동 갱신)",
+          source: cached.source || "published"
+        };
+      });
+    }
+
     const sourceCounts = {};
     Object.values(results).forEach(item => {
       const source = String(item && item.source || "unknown");
@@ -7897,7 +8096,7 @@ function recommendationDetailsHtml(
       const sourceCounts = response && response.sourceCounts ? response.sourceCounts : {};
       const twelveCount = sourceCounts.twelvedata || 0;
       const alphaCount = sourceCounts.alphavantage || 0;
-      const cacheCount = sourceCounts.cache || 0;
+      const cacheCount = (sourceCounts.cache || 0) + (sourceCounts.published || 0);
       let message = `시세 조회 결과 — 성공 ${success}개 / 실패 ${failed}개\n실제 공급처: Twelve Data ${twelveCount}개 · Alpha Vantage ${alphaCount}개 · 캐시 ${cacheCount}개`;
       if (!localStorage.getItem(TWELVE_DATA_KEY_STORAGE)) message += " / Twelve Data 키 없음(무료 보조조회 시도)";
       if (failedBatches) message += ` / 실패 배치 ${failedBatches}개`;
@@ -8134,6 +8333,13 @@ function recommendationDetailsHtml(
   }
 
   setTimeout(initRecommendationModeUI, 0);
+
+  // 앱을 열어 둔 상태에서 #seed= 해시가 다시 바뀌어도 바로 반영합니다.
+  window.addEventListener("hashchange", () => {
+    if (applySeedFromHash()) {
+      loadPublishedPrices();
+    }
+  });
 </script>
 
 </body>
