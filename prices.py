@@ -3,7 +3,7 @@
 - 공개 시세만 담습니다. 보유 수량·평단가·현금·거래내역 같은 개인정보는 절대 넣지 않습니다.
 - 티커 목록은 sec_tickers.json(대시보드에서 동기화되는 공개 목록)을 그대로 사용합니다.
 - 가격 원천은 Yahoo Finance chart API(키 불필요)이며, 실패한 티커는 결측으로 두고 계속 진행합니다.
-- GitHub Actions(.github/workflows/update-prices.yml)가 평일 07:30(KST)에 실행해 커밋합니다.
+- GitHub Actions(.github/workflows/update-prices.yml)가 화~토 07:35(KST)에 실행해 커밋합니다.
 """
 
 import json
