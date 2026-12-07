@@ -1,103 +1,103 @@
 {
-  "updated_at": "2026-12-04T17:13:30.699837+00:00",
+  "updated_at": "2026-12-07T22:01:30.498767+00:00",
   "source": "Official VanEck/iShares/ROBO Global holdings downloads",
   "data": {
     "SMH": {
       "source_url": "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/holdings/",
-      "holdings_date": "2026-12-03",
-      "retrieved_at": "2026-12-04T17:13:28.797864+00:00",
+      "holdings_date": "2026-12-04",
+      "retrieved_at": "2026-12-07T22:01:28.447286+00:00",
       "holdings": [
         {
           "ticker": "NVDA",
-          "weight_pct": 16.55
+          "weight_pct": 16.24
         },
         {
           "ticker": "TSM",
-          "weight_pct": 9.88
+          "weight_pct": 10.02
         },
         {
           "ticker": "AVGO",
-          "weight_pct": 6.61
+          "weight_pct": 6.48
         },
         {
           "ticker": "TXN",
-          "weight_pct": 6.23
+          "weight_pct": 6.35
         },
         {
           "ticker": "AMD",
-          "weight_pct": 5.79
+          "weight_pct": 5.66
         },
         {
           "ticker": "ADI",
-          "weight_pct": 4.85
+          "weight_pct": 4.92
         },
         {
           "ticker": "KLAC",
-          "weight_pct": 4.66
+          "weight_pct": 4.68
         },
         {
           "ticker": "MU",
-          "weight_pct": 4.55
+          "weight_pct": 4.63
         },
         {
           "ticker": "QCOM",
-          "weight_pct": 4.43
+          "weight_pct": 4.52
         },
         {
           "ticker": "ASML",
-          "weight_pct": 4.38
+          "weight_pct": 4.51
         },
         {
           "ticker": "SKHY",
-          "weight_pct": 4.35
+          "weight_pct": 4.36
         },
         {
           "ticker": "AMAT",
-          "weight_pct": 4.06
+          "weight_pct": 4.04
         },
         {
           "ticker": "LRCX",
-          "weight_pct": 3.69
+          "weight_pct": 3.66
         },
         {
           "ticker": "MRVL",
-          "weight_pct": 3.54
+          "weight_pct": 3.55
         },
         {
           "ticker": "INTC",
-          "weight_pct": 3.28
+          "weight_pct": 3.24
         },
         {
           "ticker": "CDNS",
-          "weight_pct": 2.31
+          "weight_pct": 2.35
         },
         {
           "ticker": "SNPS",
-          "weight_pct": 2.26
+          "weight_pct": 2.3
         },
         {
           "ticker": "MPWR",
-          "weight_pct": 1.67
+          "weight_pct": 1.63
         },
         {
           "ticker": "NXPI",
-          "weight_pct": 1.59
+          "weight_pct": 1.58
         },
         {
           "ticker": "TER",
-          "weight_pct": 1.04
+          "weight_pct": 1.02
         },
         {
           "ticker": "STM",
-          "weight_pct": 0.99
-        },
-        {
-          "ticker": "ARM",
-          "weight_pct": 0.91
+          "weight_pct": 1.0
         },
         {
           "ticker": "ALAB",
-          "weight_pct": 0.89
+          "weight_pct": 0.88
+        },
+        {
+          "ticker": "ARM",
+          "weight_pct": 0.87
         },
         {
           "ticker": "MCHP",
@@ -109,80 +109,80 @@
         }
       ],
       "count": 25,
-      "total_weight_pct": 99.95
+      "total_weight_pct": 99.93
     },
     "SOXX": {
       "source_url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv",
-      "holdings_date": "2026-12-03",
-      "retrieved_at": "2026-12-04T17:13:30.060728+00:00",
+      "holdings_date": "2026-12-04",
+      "retrieved_at": "2026-12-07T22:01:29.655656+00:00",
       "holdings": [
         {
           "ticker": "AMD",
-          "weight_pct": 9.54
+          "weight_pct": 9.39
         },
         {
           "ticker": "AVGO",
-          "weight_pct": 8.51
+          "weight_pct": 8.39
         },
         {
           "ticker": "MU",
-          "weight_pct": 7.27
+          "weight_pct": 7.43
         },
         {
           "ticker": "INTC",
-          "weight_pct": 6.45
+          "weight_pct": 6.41
         },
         {
           "ticker": "NVDA",
-          "weight_pct": 6.25
+          "weight_pct": 6.16
         },
         {
           "ticker": "TXN",
-          "weight_pct": 5.17
-        },
-        {
-          "ticker": "NXPI",
-          "weight_pct": 4.69
+          "weight_pct": 5.3
         },
         {
           "ticker": "ADI",
-          "weight_pct": 4.63
+          "weight_pct": 4.74
         },
         {
           "ticker": "QCOM",
-          "weight_pct": 4.54
+          "weight_pct": 4.66
+        },
+        {
+          "ticker": "NXPI",
+          "weight_pct": 4.45
         },
         {
           "ticker": "MPWR",
-          "weight_pct": 4.38
+          "weight_pct": 4.3
         },
         {
           "ticker": "KLAC",
-          "weight_pct": 4.03
+          "weight_pct": 4.07
         },
         {
           "ticker": "MRVL",
-          "weight_pct": 3.49
+          "weight_pct": 3.52
         },
         {
           "ticker": "AMAT",
           "weight_pct": 3.44
         },
         {
-          "ticker": "LRCX",
-          "weight_pct": 3.2
+          "ticker": "TSM",
+          "weight_pct": 3.24
         },
         {
-          "ticker": "TSM",
-          "weight_pct": 3.17
+          "ticker": "LRCX",
+          "weight_pct": 3.19
         },
         {
           "ticker": "SKHY",
-          "weight_pct": 2.99
+          "weight_pct": 3.01
         },
         {
           "ticker": "TER",
-          "weight_pct": 2.5
+          "weight_pct": 2.48
         },
         {
           "ticker": "MCHP",
@@ -190,11 +190,11 @@
         },
         {
           "ticker": "ALAB",
-          "weight_pct": 1.96
+          "weight_pct": 1.94
         },
         {
           "ticker": "ON",
-          "weight_pct": 1.75
+          "weight_pct": 1.74
         },
         {
           "ticker": "ENTG",
@@ -202,91 +202,95 @@
         },
         {
           "ticker": "ASML",
-          "weight_pct": 1.41
+          "weight_pct": 1.46
         },
         {
           "ticker": "CRDO",
-          "weight_pct": 1.21
-        },
-        {
-          "ticker": "CBRS",
-          "weight_pct": 1.15
+          "weight_pct": 1.17
         },
         {
           "ticker": "MTSI",
-          "weight_pct": 1.12
+          "weight_pct": 1.09
+        },
+        {
+          "ticker": "CBRS",
+          "weight_pct": 1.01
         },
         {
           "ticker": "TSEM",
-          "weight_pct": 0.96
+          "weight_pct": 0.95
         },
         {
           "ticker": "ASX",
-          "weight_pct": 0.92
+          "weight_pct": 0.94
         },
         {
           "ticker": "UMC",
-          "weight_pct": 0.51
+          "weight_pct": 0.52
         },
         {
           "ticker": "STM",
-          "weight_pct": 0.45
+          "weight_pct": 0.46
         },
         {
           "ticker": "ARM",
-          "weight_pct": 0.39
+          "weight_pct": 0.38
         },
         {
           "ticker": "XTSLA",
-          "weight_pct": 0.07
+          "weight_pct": 0.13
+        },
+        {
+          "ticker": "USD",
+          "weight_pct": 0.12
         },
         {
           "ticker": "WFFUT",
           "weight_pct": 0.01
         }
       ],
-      "count": 32,
-      "total_weight_pct": 100.06
+      "count": 33,
+      "total_weight_pct": 100.0
     },
     "ROBO": {
       "source_url": "https://www.roboglobaletfs.com/api/cms/holdings",
-      "holdings_date": "2026-12-03",
-      "retrieved_at": "2026-12-04T17:13:30.699819+00:00",
+      "holdings_date": "2026-12-04",
+      "retrieved_at": "2026-12-07T22:01:30.498750+00:00",
       "holdings": [
         {
           "ticker": "ISRG",
-          "weight_pct": 2.25
+          "weight_pct": 2.32
         },
         {
           "ticker": "PTC",
-          "weight_pct": 1.96
-        },
-        {
-          "ticker": "6954 JP",
-          "weight_pct": 1.86
+          "weight_pct": 2.01
         },
         {
           "ticker": "EMR",
-          "weight_pct": 1.81
+          "weight_pct": 1.83
+        },
+        {
+          "ticker": "6954 JP",
+          "weight_pct": 1.83
         },
         {
           "ticker": "ROK",
-          "weight_pct": 1.76
-        },
-        {
-          "ticker": "NDSN",
-          "weight_pct": 1.68
+          "weight_pct": 1.79
         },
         {
           "ticker": "G1A GR",
-          "weight_pct": 1.67
-        },
-        {
-          "ticker": "IPGP",
-          "weight_pct": 1.67
+          "weight_pct": 1.72
         },
         {
           "ticker": "JBTM",
+          "weight_pct": 1.72
+        },
+        {
+          "ticker": "NDSN",
+          "weight_pct": 1.72
+        },
+        {
+          "ticker": "HEXAB SS",
           "weight_pct": 1.65
         },
         {
@@ -294,224 +298,220 @@
           "weight_pct": 1.63
         },
         {
-          "ticker": "HEXAB SS",
+          "ticker": "IOT",
           "weight_pct": 1.62
         },
         {
-          "ticker": "6861 JP",
+          "ticker": "IPGP",
           "weight_pct": 1.6
         },
         {
-          "ticker": "SYM",
-          "weight_pct": 1.56
+          "ticker": "6861 JP",
+          "weight_pct": 1.59
         },
         {
-          "ticker": "ILMN",
-          "weight_pct": 1.56
+          "ticker": "ATS CN",
+          "weight_pct": 1.58
         },
         {
           "ticker": "2317 TT",
           "weight_pct": 1.56
         },
         {
-          "ticker": "ATS CN",
-          "weight_pct": 1.54
+          "ticker": "SYM",
+          "weight_pct": 1.55
         },
         {
-          "ticker": "IOT",
-          "weight_pct": 1.53
+          "ticker": "ILMN",
+          "weight_pct": 1.55
         },
         {
           "ticker": "AUTO NO",
           "weight_pct": 1.53
         },
         {
-          "ticker": "6273 JP",
-          "weight_pct": 1.53
+          "ticker": "6841 JP",
+          "weight_pct": 1.51
         },
         {
-          "ticker": "6841 JP",
-          "weight_pct": 1.49
+          "ticker": "6273 JP",
+          "weight_pct": 1.5
         },
         {
           "ticker": "JEN GR",
-          "weight_pct": 1.47
+          "weight_pct": 1.46
         },
         {
           "ticker": "TSLA",
-          "weight_pct": 1.46
+          "weight_pct": 1.45
         },
         {
-          "ticker": "CDNS",
-          "weight_pct": 1.46
-        },
-        {
-          "ticker": "QCOM",
+          "ticker": "DE",
           "weight_pct": 1.44
         },
         {
-          "ticker": "6324 JP",
+          "ticker": "GMED",
+          "weight_pct": 1.44
+        },
+        {
+          "ticker": "CDNS",
+          "weight_pct": 1.43
+        },
+        {
+          "ticker": "OCTV",
           "weight_pct": 1.43
         },
         {
           "ticker": "KARN SW",
+          "weight_pct": 1.43
+        },
+        {
+          "ticker": "QCOM",
           "weight_pct": 1.41
         },
         {
-          "ticker": "DE",
-          "weight_pct": 1.4
-        },
-        {
-          "ticker": "OCTV",
-          "weight_pct": 1.39
-        },
-        {
-          "ticker": "2395 TT",
-          "weight_pct": 1.38
-        },
-        {
           "ticker": "GXO",
-          "weight_pct": 1.38
-        },
-        {
-          "ticker": "GMED",
-          "weight_pct": 1.37
+          "weight_pct": 1.41
         },
         {
           "ticker": "ABBN SW",
-          "weight_pct": 1.36
-        },
-        {
-          "ticker": "MCHP",
-          "weight_pct": 1.35
-        },
-        {
-          "ticker": "6506 JP",
-          "weight_pct": 1.34
+          "weight_pct": 1.38
         },
         {
           "ticker": "KRN GR",
-          "weight_pct": 1.33
-        },
-        {
-          "ticker": "6383 JP",
-          "weight_pct": 1.33
-        },
-        {
-          "ticker": "RSW LN",
-          "weight_pct": 1.33
-        },
-        {
-          "ticker": "COHR",
-          "weight_pct": 1.32
-        },
-        {
-          "ticker": "098460 KS",
-          "weight_pct": 1.32
+          "weight_pct": 1.37
         },
         {
           "ticker": "2049 TT",
-          "weight_pct": 1.31
+          "weight_pct": 1.37
         },
         {
-          "ticker": "6503 JP",
-          "weight_pct": 1.3
+          "ticker": "2395 TT",
+          "weight_pct": 1.36
         },
         {
-          "ticker": "OUST",
-          "weight_pct": 1.3
+          "ticker": "RSW LN",
+          "weight_pct": 1.34
         },
         {
-          "ticker": "XPEV",
-          "weight_pct": 1.27
+          "ticker": "6324 JP",
+          "weight_pct": 1.33
         },
         {
           "ticker": "ADSK",
-          "weight_pct": 1.26
+          "weight_pct": 1.32
+        },
+        {
+          "ticker": "6503 JP",
+          "weight_pct": 1.31
+        },
+        {
+          "ticker": "6383 JP",
+          "weight_pct": 1.31
+        },
+        {
+          "ticker": "6506 JP",
+          "weight_pct": 1.3
+        },
+        {
+          "ticker": "MCHP",
+          "weight_pct": 1.29
         },
         {
           "ticker": "TRMB",
-          "weight_pct": 1.26
+          "weight_pct": 1.29
         },
         {
-          "ticker": "CLS CN",
-          "weight_pct": 1.25
-        },
-        {
-          "ticker": "6134 JP",
-          "weight_pct": 1.25
-        },
-        {
-          "ticker": "TER",
-          "weight_pct": 1.24
+          "ticker": "XPEV",
+          "weight_pct": 1.28
         },
         {
           "ticker": "EKTAB SS",
+          "weight_pct": 1.28
+        },
+        {
+          "ticker": "098460 KS",
+          "weight_pct": 1.24
+        },
+        {
+          "ticker": "OUST",
+          "weight_pct": 1.23
+        },
+        {
+          "ticker": "ZBRA",
+          "weight_pct": 1.23
+        },
+        {
+          "ticker": "COHR",
           "weight_pct": 1.23
         },
         {
           "ticker": "1810 HK",
-          "weight_pct": 1.21
-        },
-        {
-          "ticker": "6268 JP",
-          "weight_pct": 1.21
+          "weight_pct": 1.22
         },
         {
           "ticker": "IFX GR",
-          "weight_pct": 1.2
-        },
-        {
-          "ticker": "ZBRA",
-          "weight_pct": 1.19
+          "weight_pct": 1.21
         },
         {
           "ticker": "3443 TT",
+          "weight_pct": 1.2
+        },
+        {
+          "ticker": "6134 JP",
+          "weight_pct": 1.2
+        },
+        {
+          "ticker": "SIE GR",
+          "weight_pct": 1.18
+        },
+        {
+          "ticker": "TER",
+          "weight_pct": 1.17
+        },
+        {
+          "ticker": "6268 JP",
+          "weight_pct": 1.17
+        },
+        {
+          "ticker": "1590 TT",
+          "weight_pct": 1.16
+        },
+        {
+          "ticker": "DUE GR",
+          "weight_pct": 1.15
+        },
+        {
+          "ticker": "KALMAR FH",
           "weight_pct": 1.15
         },
         {
           "ticker": "CGNX",
-          "weight_pct": 1.15
-        },
-        {
-          "ticker": "SIE GR",
-          "weight_pct": 1.15
+          "weight_pct": 1.14
         },
         {
           "ticker": "SU FP",
           "weight_pct": 1.14
         },
         {
-          "ticker": "DUE GR",
+          "ticker": "CLS CN",
           "weight_pct": 1.14
         },
         {
           "ticker": "6645 JP",
-          "weight_pct": 1.14
-        },
-        {
-          "ticker": "1590 TT",
           "weight_pct": 1.12
-        },
-        {
-          "ticker": "KALMAR FH",
-          "weight_pct": 1.12
-        },
-        {
-          "ticker": "9880 HK",
-          "weight_pct": 1.1
-        },
-        {
-          "ticker": "6622 JP",
-          "weight_pct": 1.07
         },
         {
           "ticker": "6481 JP",
-          "weight_pct": 1.06
+          "weight_pct": 1.05
         },
         {
-          "ticker": "AMBA",
-          "weight_pct": 1.0
+          "ticker": "9880 HK",
+          "weight_pct": 1.05
+        },
+        {
+          "ticker": "6622 JP",
+          "weight_pct": 1.03
         },
         {
           "ticker": "ONDS",
@@ -519,19 +519,23 @@
         },
         {
           "ticker": "SHA0 GR",
-          "weight_pct": 0.95
+          "weight_pct": 0.97
         },
         {
-          "ticker": "NVDA",
-          "weight_pct": 0.93
+          "ticker": "AMBA",
+          "weight_pct": 0.95
         },
         {
           "ticker": "2308 TT",
           "weight_pct": 0.91
         },
         {
+          "ticker": "NVDA",
+          "weight_pct": 0.88
+        },
+        {
           "ticker": "JOBY",
-          "weight_pct": 0.87
+          "weight_pct": 0.85
         },
         {
           "ticker": "6914 JP",
@@ -539,11 +543,11 @@
         },
         {
           "ticker": "KGX GR",
-          "weight_pct": 0.71
+          "weight_pct": 0.75
         },
         {
           "ticker": "9984 JP",
-          "weight_pct": 0.69
+          "weight_pct": 0.66
         },
         {
           "ticker": "RPI LN",
@@ -555,23 +559,23 @@
         },
         {
           "ticker": "002747 C2",
-          "weight_pct": 0.42
+          "weight_pct": 0.41
         },
         {
           "ticker": "300124 C2",
-          "weight_pct": 0.37
+          "weight_pct": 0.38
         },
         {
           "ticker": "002008 C2",
-          "weight_pct": 0.28
+          "weight_pct": 0.27
         },
         {
           "ticker": "SERV",
-          "weight_pct": 0.25
+          "weight_pct": 0.26
         }
       ],
       "count": 79,
-      "total_weight_pct": 99.76
+      "total_weight_pct": 99.77
     }
   },
   "errors": {}
