@@ -7907,6 +7907,27 @@ function recommendationDetailsHtml(
       }
     });
 
+    // 현금(달러) 비중: 화면 표와 같은 기준(총 평가금액 = 주식 평가액 + 현금)으로 계산
+    // 이 앱의 현금은 달러 예수금($) 하나뿐이라 현금·달러를 한 행으로 표시합니다.
+    const portfolio = calculatePortfolio();
+    const cashBalance = Number(portfolio.cashBalance) || 0;
+    const totalValue = Number(portfolio.totalValue) || 0;
+    const cashWeight = totalValue > 0 ? (cashBalance / totalValue) * 100 : null;
+    const targetCashPercent = getTargetCashPercent();
+
+    if (cashBalance > 0 || rows.length) {
+      rows.push([
+        "현금(달러)",
+        "$1.00",
+        "-",
+        money(cashBalance),
+        "-",
+        cashWeight !== null ? percent(cashWeight) : "-",
+        percent(targetCashPercent),
+        "-"
+      ]);
+    }
+
     return { headers, rows };
   }
 
