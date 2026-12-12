@@ -1,158 +1,153 @@
 {
- "updated_at": "2026-12-11T20:43:47+0900",
- "updated_at_kst": "2026-12-11 20:43 KST",
+ "updated_at": "2026-12-12T12:49:54+0900",
+ "updated_at_kst": "2026-12-12 12:49 KST",
  "source": "Yahoo Finance chart API (daily close)",
  "note": "공개 종가만 담습니다. 보유 수량·평단가·현금 등 개인정보는 포함하지 않습니다.",
- "count": 30,
+ "count": 29,
  "data": {
   "AAPL": {
-   "price": 341.43,
-   "as_of": "2026-12-10",
+   "price": 338.65,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "AMSC": {
-   "price": 23.35,
-   "as_of": "2026-12-10",
+   "price": 23.98,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "AMZN": {
-   "price": 249.89,
-   "as_of": "2026-12-10",
+   "price": 252.39,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "AVGO": {
-   "price": 322.66,
-   "as_of": "2026-12-10",
+   "price": 350.8,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "BMNR": {
-   "price": 11.65,
-   "as_of": "2026-12-10",
+   "price": 11.31,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "BWXT": {
-   "price": 126.24,
-   "as_of": "2026-12-10",
+   "price": 125.85,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "CEG": {
-   "price": 233.16,
-   "as_of": "2026-12-10",
+   "price": 225.93,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "DIS": {
-   "price": 132.41,
-   "as_of": "2026-12-10",
+   "price": 131.7,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "DJT": {
-   "price": 3.17,
-   "as_of": "2026-12-10",
+   "price": 3.18,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "DKNG": {
    "price": 16.54,
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "GFUZ": {
-   "price": 3.83,
-   "as_of": "2026-12-10",
+   "price": 4.16,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "GOOGL": {
-   "price": 271.98,
-   "as_of": "2026-12-10",
+   "price": 268.85,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "INTC": {
-   "price": 53.28,
-   "as_of": "2026-12-10",
+   "price": 54.65,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "KO": {
-   "price": 95.18,
-   "as_of": "2026-12-10",
+   "price": 94.18,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "MA": {
-   "price": 663.34,
-   "as_of": "2026-12-10",
+   "price": 661.33,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "META": {
-   "price": 649.34,
-   "as_of": "2026-12-10",
-   "currency": "USD"
-  },
-  "MORT": {
-   "price": 7.11,
-   "as_of": "2026-12-10",
+   "price": 687.34,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "MP": {
-   "price": 36.29,
-   "as_of": "2026-12-10",
+   "price": 35.23,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "MRK": {
-   "price": 139.48,
-   "as_of": "2026-12-10",
+   "price": 139.17,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "MSFT": {
-   "price": 441.6,
-   "as_of": "2026-12-10",
+   "price": 439.91,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "MSTR": {
-   "price": 64.33,
-   "as_of": "2026-12-10",
+   "price": 60.16,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "NFLX": {
-   "price": 59.99,
-   "as_of": "2026-12-10",
+   "price": 61.89,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "NVDA": {
-   "price": 125.57,
-   "as_of": "2026-12-10",
+   "price": 127.53,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "OXY": {
-   "price": 52.58,
-   "as_of": "2026-12-10",
+   "price": 50.11,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "PLTR": {
-   "price": 180.87,
-   "as_of": "2026-12-10",
+   "price": 179.83,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "ROBO": {
-   "price": 66.04,
-   "as_of": "2026-12-10",
+   "price": 66.61,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "SMH": {
-   "price": 413.49,
-   "as_of": "2026-12-10",
+   "price": 427.03,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "SOXX": {
-   "price": 128.74,
-   "as_of": "2026-12-10",
+   "price": 133.75,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "V": {
-   "price": 430.51,
-   "as_of": "2026-12-10",
+   "price": 429.4,
+   "as_of": "2026-12-11",
    "currency": "USD"
   },
   "XRPN": {
-   "price": 7.14,
-   "as_of": "2026-12-10",
+   "price": 6.54,
+   "as_of": "2026-12-11",
    "currency": "USD"
   }
  },
