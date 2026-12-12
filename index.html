@@ -1599,7 +1599,7 @@
 
     <div class="dashboard-note">
       시세는 Twelve Data 우선 + Alpha Vantage 제한적 보조조회 + 캐시 구조입니다.<br>
-      재무데이터는 SEC EDGAR 우선 + Alpha Vantage 시장데이터 보조 구조입니다. 추천점수는 원천 재무데이터의 가용성을 반영한 상대점수이며, 매매 신호나 미래수익률 예측값이 아닙니다.
+      재무데이터는 SEC EDGAR 우선 + Alpha Vantage 시장데이터 보조 구조입니다. 추천점수는 원천 재무데이터의 가용성을 반영한 절대 점수이며, 매매 신호나 미래수익률 예측값이 아닙니다.
     </div>
 
     <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:10px 0 8px;">
@@ -1671,12 +1671,12 @@
 
       <div style="margin-top:10px;">
 
-      <strong>추천 비중 엔진 v9</strong><br>
+      <strong>추천 비중 엔진 v10</strong><br>
 
-      v7은 기존 펀더멘털 점수에 <strong>현재 보유종목 간 상대평가</strong>를 추가합니다.
-      먼저 절대 펀더멘털 점수를 계산한 뒤, 현재 보유한 개별주식끼리
-      성장·수익성·현금흐름·재무건전성·밸류에이션·위험 지표를 비교합니다.
-      최종 점수는 <strong>절대평가 70% + 보유종목 상대평가 30%</strong>로 계산합니다.
+      추천점수는 <strong>절대 펀더멘털 점수 100%</strong>입니다.
+      성장·수익성·현금흐름·재무건전성·밸류에이션·위험 지표를 종목 자체 기준으로 평가하며,
+      보유종목끼리 순위를 매기는 상대평가는 점수에 반영하지 않습니다.
+      (상대평가는 참고용으로만 계산해 두고 최종 점수에는 더하지 않습니다.)
 
       <br><br>
 
@@ -1686,27 +1686,21 @@
 
       <br><br>
 
-      <strong>상대평가</strong>:
-      현재 보유 개별주식의 실제 지표를 서로 백분위 순위로 비교합니다.
-      높은 매출·이익 성장률, 영업이익률, ROE, FCF 마진·수익률,
-      이자보상배율은 높은 점수로, 낮은 부채비율·순부채/EBITDA·PER·PEG·PSR·EV/EBITDA·Beta는
-      높은 점수로 평가합니다.
-
-      <br><br>
-
-      <strong>v7 핵심</strong>:
-      같은 포트폴리오 안에서 무엇이 상대적으로 더 좋은지를 반영하므로,
-      절대점수가 비슷한 종목도 추천점수와 추천비중이 달라질 수 있습니다.
-      데이터가 부족한 지표는 사용 가능한 지표만으로 상대점수를 계산합니다. v9부터 종목별 데이터 확보율과 전체 평균 확보율을 표시합니다. 확보율은 데이터 최신성이나 정확성을 보증하지 않습니다.
-
-      <br>
+      <strong>추천 비중</strong>:
+      <strong>60점 미만 종목은 추천 비중 0%로 제외</strong>합니다.
+      실데이터가 없어 중립점수로 계산된 종목도 제외합니다.
+      60점 이상 통과 종목은 단순 점수 비례가 아니라
+      <strong>(점수 − 50)² 가중치</strong>로 배분해 점수가 높은 종목에 비중이 집중됩니다.
+      (예: 60점 100, 70점 400, 80점 900, 90점 1600)
+      60점 이상 종목이 하나도 없으면 모든 추천 비중은 0%입니다.
+      종목별 데이터 확보율은 표시하며, 확보율은 데이터 최신성이나 정확성을 보증하지 않습니다.
 
       <br><br>
 
       <strong>자산유형 보정</strong>:
       ETF·채권 ETF는 개별기업 펀더멘털 대신
       <strong>ETF 역할·분산·집중도 기반 별도 점수</strong>를 사용합니다.
-      개별주식은 v7 펀더멘털 + 보유종목 상대평가 모델을 적용하며,
+      개별주식은 절대 펀더멘털 v10 모델을 적용하며,
       성장주·가치주·혼합형 스타일은 보조 정보로 표시합니다.
 
       <br><br>
@@ -1718,7 +1712,8 @@
 
       <br><br>
 
-      추천비중은 종목당 최대 <strong>30%</strong>로 제한합니다.
+      추천비중은 개별주식·일반 ETF 모두 종목당 최대 <strong>30%</strong>,
+      ETF는 유형별 상한(광범위 25%·품질 20%·섹터 15%·테마·모기지·크립토 10% 등)을 함께 적용합니다.
       상한 때문에 100%를 채울 수 없는 경우 남은 비중은
       <strong>현금·미배분</strong>으로 남깁니다.
 
@@ -6263,12 +6258,12 @@ function recommendationDetailsHtml(
   }
 
   /* =========================================================
-     추천 점수 엔진 v10 — 결측치 검증, 지표 커버리지 보정 및 상대평가
+     추천 점수 엔진 v10 — 결측치 검증, 지표 커버리지 보정 및 절대점수 100%
 
-     v7 구조
-     1) 기존 절대 펀더멘털 점수 = 70%
-     2) 현재 보유 개별주식 간 상대 백분위 점수 = 30%
-     3) 데이터가 부족한 종목은 상대평가 기여도도 함께 낮춥니다.
+     v10 구조
+     1) 추천점수 = 절대 펀더멘털 점수 100% (상대평가 기여도 0%)
+     2) 보유 개별주식 간 상대 백분위 점수는 참고용으로만 계산합니다.
+     3) 데이터가 부족한 종목은 데이터 확보율 계수로만 완만하게 보수화합니다.
 
      중요:
      - ETF/채권 ETF는 상대평가 대상에서 제외하고 기존 ETF 엔진을 유지합니다.
@@ -6380,18 +6375,15 @@ function recommendationDetailsHtml(
       relativeScore = 50 + ((relativeScore - 50) * coverageDamp);
 
       const absoluteScore = clamp(Number(item.score) || 0, 0, 100);
-      const relativeCoverageClamped = Math.min(1, Math.max(0, relativeCoverage));
-      const relativeInfluence = stocks.length >= 3
-        ? 0.30 * relativeCoverageClamped
-        : 0.15 * relativeCoverageClamped;
 
-      // 중요: 상대점수 자체를 30% 가중 평균하면
-      // 절대점수가 대부분 50점보다 높은 정상적인 포트폴리오에서는
-      // 모든 종목의 점수가 구조적으로 내려갑니다.
-      // v7에서는 상대평가의 평균 기준점 50을 제거하고
-      // '50점보다 얼마나 위/아래인가'만 절대점수에 가감합니다.
-      // 따라서 좋은 종목은 올라가고, 상대적으로 약한 종목은 내려가며,
-      // 포트폴리오 전체 점수가 일괄적으로 하락하는 현상을 방지합니다.
+      // v10: 추천점수는 절대 펀더멘털 점수 100%입니다.
+      // 보유종목 간 상대평가 기여도는 0으로 두어 최종 점수가 절대점수와 같아집니다.
+      // (상대점수는 세부 화면 참고용으로만 계산해 둡니다.)
+      const relativeInfluence = 0;
+
+      // v10: 상대기여도가 0이므로 최종 점수 = 절대점수 그대로입니다.
+      // 상대점수를 30% 가중 평균하면 정상적인 포트폴리오에서 점수가 구조적으로
+      // 내려가는 문제가 있어, 이제는 상대평가를 점수에 더하지 않습니다.
       const relativeAdjustment =
         (relativeScore - 50) * relativeInfluence;
 
@@ -6416,9 +6408,9 @@ function recommendationDetailsHtml(
         : "0";
 
       item.reason =
-        "자동 분석형 / v7 절대 " + absoluteScore.toFixed(1) +
-        " / 상대 " + relativeScore.toFixed(1) +
-        " / 최종 " + finalScore.toFixed(1) +
+        "자동 분석형 / 절대점수 " + absoluteScore.toFixed(1) +
+        " (100%) / 최종 " + finalScore.toFixed(1) +
+        " / 상대참고 " + relativeScore.toFixed(1) +
         " / 상대지표 " + usedMetrics + "개 / 데이터 " + q + "%";
     });
   }
@@ -6770,12 +6762,37 @@ function recommendationDetailsHtml(
 
 
   /* =========================================================
-     추천 점수 → 비중 변환
-     종목당 최대 30%, ETF는 유형별 상한(10~25%)을 적용합니다.
-     상한에 걸린 종목의 초과분은 상한 여유가 있는 종목에 점수 비례로
-     다시 배분해, 목표 현금·미배분을 뺀 투자 비중을 정확히 채웁니다.
-     (모든 후보가 상한에 걸려 더 담을 수 없을 때만 미배분으로 남깁니다.)
+     추천 점수 → 비중 변환 (v10 집중 배분)
+     1) 절대 추천점수가 60점 미만인 종목은 추천 비중 0%로 제외합니다.
+        (실데이터가 없어 중립점수로 계산된 개별주식도 제외)
+     2) 60점 이상 통과 종목만 (점수 - 50)^2 가중치로 배분합니다.
+        60점→100, 70점→400, 80점→900, 90점→1600
+     3) 종목당 최대 30%, ETF는 유형별 상한(10~25%)을 적용합니다.
+     4) 상한에 걸린 종목의 초과분은 통과 종목에만 점수 비례로
+        다시 배분해, 목표 현금·미배분을 뺀 투자 비중을 정확히 채웁니다.
+        (모든 통과 후보가 상한에 걸려 더 담을 수 없을 때만 미배분으로 남깁니다.)
   ========================================================= */
+
+  const MIN_RECOMMEND_SCORE = 60;
+
+  // 점수가 높을수록 비중이 확실하게 집중되도록 (점수 - 50)의 제곱을 씁니다.
+  function getConcentratedScoreWeight(score) {
+    const value = Math.max(0, Math.min(100, Number(score) || 0));
+    if (value < MIN_RECOMMEND_SCORE) return 0;
+    return Math.pow(value - 50, 2);
+  }
+
+  // 추천 비중을 받을 수 있는 종목인지 판단합니다.
+  // - 60점 미만은 제외
+  // - 실데이터가 없어 중립점수인 개별주식은 제외 (ETF 자체 점수는 유지)
+  function isRecommendationWeightEligible(item) {
+    if (!item) return false;
+    const score = Number(item.score) || 0;
+    if (score < MIN_RECOMMEND_SCORE) return false;
+    const details = item.details || {};
+    if (details.neutral && !details.etfScore) return false;
+    return true;
+  }
 
   function convertScoresToWeights(scoredItems) {
     if (!scoredItems || scoredItems.length === 0) return;
@@ -6786,30 +6803,59 @@ function recommendationDetailsHtml(
       100 - getTargetCashPercent() - getTargetUnallocatedPercent()
     );
 
-    const totalScore = scoredItems.reduce(
-      (sum, item) => sum + Math.max(0, Number(item.score) || 0),
+    const eligibleItems = [];
+
+    scoredItems.forEach(item => {
+      if (isRecommendationWeightEligible(item)) {
+        eligibleItems.push(item);
+        return;
+      }
+
+      item.weight = 0;
+
+      const details = item.details || {};
+      const note = (details.neutral && !details.etfScore)
+        ? " / 중립점수 제외"
+        : " / 60점 미만 제외";
+
+      if (typeof item.reason === "string" && item.reason.indexOf(note.trim()) === -1) {
+        item.reason += note;
+      }
+    });
+
+    // 60점 이상 통과 종목이 없거나 배분할 비중이 없으면 모두 0%로 안전 처리합니다.
+    if (eligibleItems.length === 0 || investable <= 0) {
+      scoredItems.forEach(item => {
+        item.weight = 0;
+      });
+      return;
+    }
+
+    const totalWeightScore = eligibleItems.reduce(
+      (sum, item) => sum + getConcentratedScoreWeight(item.score),
       0
     );
 
-    // 점수가 없으면 동일비중으로 시작
-    if (totalScore <= 0) {
-      const equal = investable / scoredItems.length;
-      scoredItems.forEach(item => {
+    // 이론상 나오기 어려운 예외(점수 60 이상인데 가중치 합이 0)
+    // 에서도 NaN이나 무한값 없이 동작하도록 동일비중으로 시작합니다.
+    if (!(totalWeightScore > 0)) {
+      const equal = investable / eligibleItems.length;
+      eligibleItems.forEach(item => {
         item.weight = Math.min(
           equal,
           getRecommendationMaxWeight(item, 30)
         );
       });
-      normalizeRecommendationWeights(scoredItems, investable, 30);
+      capAndRedistributeRecommendationWeights(eligibleItems, investable, 30);
       return;
     }
 
-    scoredItems.forEach(item => {
+    eligibleItems.forEach(item => {
       item.weight =
-        (Math.max(0, Number(item.score) || 0) / totalScore) * investable;
+        (getConcentratedScoreWeight(item.score) / totalWeightScore) * investable;
     });
 
-    capAndRedistributeRecommendationWeights(scoredItems, investable, 30);
+    capAndRedistributeRecommendationWeights(eligibleItems, investable, 30);
   }
 
   // ETF/개별주 최대비중을 적용한 뒤에도
