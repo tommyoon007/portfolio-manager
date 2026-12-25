@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T15:48:35.967402+00:00",
+  "updated_at": "2026-12-25T15:53:32.047154+00:00",
   "source": "Official VanEck/iShares/ROBO Global holdings downloads",
   "data": {
     "SMH": {
       "source_url": "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/holdings/",
       "holdings_date": "2026-12-23",
-      "retrieved_at": "2026-12-24T15:48:33.500648+00:00",
+      "retrieved_at": "2026-12-25T15:53:30.820871+00:00",
       "holdings": [
         {
           "ticker": "NVDA",
@@ -113,116 +113,116 @@
     },
     "SOXX": {
       "source_url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv",
-      "holdings_date": "2026-12-23",
-      "retrieved_at": "2026-12-24T15:48:35.128458+00:00",
+      "holdings_date": "2026-12-24",
+      "retrieved_at": "2026-12-25T15:53:31.708856+00:00",
       "holdings": [
         {
           "ticker": "AVGO",
-          "weight_pct": 9.5
+          "weight_pct": 9.56
         },
         {
           "ticker": "AMD",
-          "weight_pct": 8.79
+          "weight_pct": 8.75
         },
         {
           "ticker": "MU",
-          "weight_pct": 8.61
+          "weight_pct": 8.57
         },
         {
           "ticker": "INTC",
-          "weight_pct": 7.55
+          "weight_pct": 7.5
         },
         {
           "ticker": "NVDA",
-          "weight_pct": 7.11
+          "weight_pct": 7.23
         },
         {
           "ticker": "MRVL",
-          "weight_pct": 4.38
-        },
-        {
-          "ticker": "NXPI",
-          "weight_pct": 4.28
+          "weight_pct": 4.31
         },
         {
           "ticker": "MPWR",
-          "weight_pct": 4.25
+          "weight_pct": 4.24
+        },
+        {
+          "ticker": "NXPI",
+          "weight_pct": 4.18
+        },
+        {
+          "ticker": "TXN",
+          "weight_pct": 4.02
         },
         {
           "ticker": "ADI",
           "weight_pct": 3.98
         },
         {
-          "ticker": "TXN",
-          "weight_pct": 3.98
+          "ticker": "QCOM",
+          "weight_pct": 3.76
         },
         {
           "ticker": "KLAC",
-          "weight_pct": 3.71
-        },
-        {
-          "ticker": "QCOM",
-          "weight_pct": 3.71
+          "weight_pct": 3.69
         },
         {
           "ticker": "LRCX",
-          "weight_pct": 3.53
+          "weight_pct": 3.52
         },
         {
           "ticker": "AMAT",
-          "weight_pct": 3.51
+          "weight_pct": 3.49
         },
         {
           "ticker": "SKHY",
-          "weight_pct": 2.99
+          "weight_pct": 2.94
         },
         {
           "ticker": "TSM",
-          "weight_pct": 2.86
+          "weight_pct": 2.87
         },
         {
           "ticker": "MCHP",
-          "weight_pct": 2.25
+          "weight_pct": 2.29
         },
         {
           "ticker": "TER",
-          "weight_pct": 2.2
+          "weight_pct": 2.16
         },
         {
           "ticker": "ALAB",
-          "weight_pct": 1.91
+          "weight_pct": 1.89
         },
         {
           "ticker": "ON",
-          "weight_pct": 1.69
+          "weight_pct": 1.7
         },
         {
           "ticker": "ASML",
-          "weight_pct": 1.55
+          "weight_pct": 1.54
         },
         {
           "ticker": "ENTG",
-          "weight_pct": 1.4
+          "weight_pct": 1.39
         },
         {
           "ticker": "CBRS",
-          "weight_pct": 1.16
+          "weight_pct": 1.18
         },
         {
           "ticker": "MTSI",
-          "weight_pct": 1.12
+          "weight_pct": 1.1
         },
         {
           "ticker": "CRDO",
-          "weight_pct": 1.03
+          "weight_pct": 1.01
         },
         {
           "ticker": "TSEM",
-          "weight_pct": 0.92
+          "weight_pct": 0.89
         },
         {
           "ticker": "ASX",
-          "weight_pct": 0.82
+          "weight_pct": 0.81
         },
         {
           "ticker": "STM",
@@ -230,24 +230,28 @@
         },
         {
           "ticker": "UMC",
-          "weight_pct": 0.46
+          "weight_pct": 0.45
         },
         {
           "ticker": "ARM",
           "weight_pct": 0.42
         },
         {
+          "ticker": "USD",
+          "weight_pct": 0.07
+        },
+        {
           "ticker": "WFFUT",
           "weight_pct": 0.01
         }
       ],
-      "count": 31,
-      "total_weight_pct": 100.14
+      "count": 32,
+      "total_weight_pct": 99.98
     },
     "ROBO": {
       "source_url": "https://www.roboglobaletfs.com/api/cms/holdings",
       "holdings_date": "2026-12-23",
-      "retrieved_at": "2026-12-24T15:48:35.967381+00:00",
+      "retrieved_at": "2026-12-25T15:53:32.047138+00:00",
       "holdings": [
         {
           "ticker": "6324 JP",
