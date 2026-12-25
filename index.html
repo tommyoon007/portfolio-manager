@@ -1875,8 +1875,8 @@
      - 폰으로만 전달하는 개인정보 링크(#seed=...)로 값을 채웁니다.
        공개 저장소의 코드·JSON에는 실제 보유 수량을 남기지 않습니다.
      - 기존 localStorage 키와 수동 추가·수정·삭제 기능은 그대로 둡니다.
-       (링크에 있는 종목은 수량·평단가만 갱신하고, 링크에 없는 종목과
-        목표비중·추천값 등 사용자가 넣은 설정은 유지합니다.)
+       (링크에 있는 종목은 수량·평단가만 갱신하고, 링크에 없는 전량 매도 종목은 자동 정리하며,
+        기존 종목의 목표비중·추천값 등 사용자 설정은 유지합니다.)
   ========================================================= */
 
   const SEED_HASH_PREFIX = "#seed=";
@@ -1912,6 +1912,7 @@
     }
 
     const rows = payload && Array.isArray(payload.h) ? payload.h : [];
+    const seedTickers = new Set();
     let applied = 0;
 
     rows.forEach(row => {
@@ -1946,6 +1947,7 @@
           recommendationDetails: null
         });
       }
+      seedTickers.add(ticker);
       applied++;
     });
 
@@ -1956,9 +1958,15 @@
       if (cashInput) cashInput.value = String(cash);
     }
 
-    if (applied > 0) {
+    if (applied > 0 && seedTickers.size > 0) {
+      const beforeCount = holdings.length;
+      holdings = holdings.filter(item => seedTickers.has(String(item.ticker || "").trim().toUpperCase()));
+      const removed = beforeCount - holdings.length;
       saveHoldings();
       console.info("#seed= 종목 " + applied + "개를 반영했습니다.");
+      if (removed > 0) {
+        console.info("#seed= 미포함 종목 " + removed + "개를 정리했습니다.");
+      }
     }
 
     clearSeedHash();
