@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T16:37:01.027945+00:00",
+  "updated_at": "2027-01-01T16:51:10.538207+00:00",
   "source": "Official VanEck/iShares/ROBO Global holdings downloads",
   "data": {
     "SMH": {
       "source_url": "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/holdings/",
       "holdings_date": "2026-12-30",
-      "retrieved_at": "2026-12-31T16:36:58.445897+00:00",
+      "retrieved_at": "2027-01-01T16:51:09.118618+00:00",
       "holdings": [
         {
           "ticker": "NVDA",
@@ -114,7 +114,7 @@
     "SOXX": {
       "source_url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv",
       "holdings_date": "2026-12-30",
-      "retrieved_at": "2026-12-31T16:37:00.120267+00:00",
+      "retrieved_at": "2027-01-01T16:51:10.299595+00:00",
       "holdings": [
         {
           "ticker": "AVGO",
@@ -255,7 +255,7 @@
     "ROBO": {
       "source_url": "https://www.roboglobaletfs.com/api/cms/holdings",
       "holdings_date": "2026-12-30",
-      "retrieved_at": "2026-12-31T16:37:01.027926+00:00",
+      "retrieved_at": "2027-01-01T16:51:10.538182+00:00",
       "holdings": [
         {
           "ticker": "6324 JP",
