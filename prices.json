@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T12:04:04+0900",
- "updated_at_kst": "2027-01-01 12:04 KST",
+ "updated_at": "2027-01-02T11:51:48+0900",
+ "updated_at_kst": "2027-01-02 11:51 KST",
  "source": "Yahoo Finance chart API (daily close)",
  "note": "공개 종가만 담습니다. 보유 수량·평단가·현금 등 개인정보는 포함하지 않습니다.",
  "count": 29,
